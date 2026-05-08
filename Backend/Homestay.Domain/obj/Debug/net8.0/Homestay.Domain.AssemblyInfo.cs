@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Homestay.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33e78031b909b12019eaea4d16bf3b1c4fb818c2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1a13878928d4628aeb174c3777f6c61316f1dad")]
 [assembly: System.Reflection.AssemblyProductAttribute("Homestay.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Homestay.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

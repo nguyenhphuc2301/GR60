@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|d:\\doantotnghiep\\gr60\\backend\\homestay.api\\controllers\\aipricemanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|solutionrelative:homestay.api\\controllers\\aipricemanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|d:\\doantotnghiep\\gr60\\backend\\homestay.api\\authenticate\\authenticatejwtbearer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|solutionrelative:homestay.api\\authenticate\\authenticatejwtbearer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -25,10 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|d:\\doantotnghiep\\gr60\\backend\\homestay.api\\controllers\\usermanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|solutionrelative:homestay.api\\controllers\\usermanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|d:\\doantotnghiep\\gr60\\backend\\homestay.api\\controllers\\aipricemanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C9C2978A-83A0-4FBC-A56B-B24033E4FD6E}|Homestay.Api\\Homestay.Api.csproj|solutionrelative:homestay.api\\controllers\\aipricemanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{16186801-89D6-4D76-8E3A-691AEEC364D3}|Homestay.Application\\Homestay.Application.csproj|d:\\doantotnghiep\\gr60\\backend\\homestay.application\\dtos\\review\\reviewresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -266,7 +266,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 300,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 40,
           "Children": [
             {
               "$type": "Document",
@@ -292,8 +292,7 @@
               "ViewState": "AgIAAAwAAAAAAAAAAAAuwBYAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-21T09:54:36.543Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -305,20 +304,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "AuthenticateJwtBearer.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Authenticate\\AuthenticateJwtBearer.cs",
               "RelativeDocumentMoniker": "Homestay.Api\\Authenticate\\AuthenticateJwtBearer.cs",
               "ToolTip": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Authenticate\\AuthenticateJwtBearer.cs",
               "RelativeToolTip": "Homestay.Api\\Authenticate\\AuthenticateJwtBearer.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAD4vxsAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAD4vx4AAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-08T17:13:27.179Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ReviewsRequest.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\DTOS\\Review\\ReviewsRequest.cs",
               "RelativeDocumentMoniker": "Homestay.Application\\DTOS\\Review\\ReviewsRequest.cs",
@@ -326,8 +325,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Review\\ReviewsRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwA0AAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T16:39:52.387Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T16:39:52.387Z"
             },
             {
               "$type": "Document",
@@ -339,8 +337,7 @@
               "RelativeToolTip": "Homestay.Ifrastructure\\RepositoriesImplement\\ConversationRepository.cs",
               "ViewState": "AgIAACAAAAAAAAAAAAA3wDAAAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T16:07:18.458Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T16:07:18.458Z"
             },
             {
               "$type": "Document",
@@ -352,8 +349,7 @@
               "RelativeToolTip": "Homestay.Application\\Interfaces\\Services\\IReview.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwA0AAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T15:43:16.072Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T15:43:16.072Z"
             },
             {
               "$type": "Document",
@@ -365,12 +361,11 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Review\\ReviewResponse.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T15:35:54.892Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T15:35:54.892Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Review.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Services\\Review.cs",
               "RelativeDocumentMoniker": "Homestay.Application\\Services\\Review.cs",
@@ -378,12 +373,11 @@
               "RelativeToolTip": "Homestay.Application\\Services\\Review.cs",
               "ViewState": "AgIAACQAAAAAAAAAAAAWwDcAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T15:10:29.074Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T15:10:29.074Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "ReviewsController.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Controllers\\ReviewsController.cs",
               "RelativeDocumentMoniker": "Homestay.Api\\Controllers\\ReviewsController.cs",
@@ -391,8 +385,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\ReviewsController.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAIwCMAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T15:10:06.104Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T15:10:06.104Z"
             },
             {
               "$type": "Document",
@@ -404,8 +397,7 @@
               "RelativeToolTip": "Homestay.Api\\appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-08T12:49:22.835Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T12:49:22.835Z"
             },
             {
               "$type": "Document",
@@ -417,8 +409,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Payment\\PaymentUpdateStatusRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAsAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T09:17:33.217Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T09:17:33.217Z"
             },
             {
               "$type": "Document",
@@ -430,8 +421,7 @@
               "RelativeToolTip": "Homestay.Application\\Services\\Checkout.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T09:10:18.375Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T09:10:18.375Z"
             },
             {
               "$type": "Document",
@@ -443,8 +433,7 @@
               "RelativeToolTip": "Homestay.Application\\Interfaces\\Repositories\\IPaymentRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwBEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T09:01:46.674Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T09:01:46.674Z"
             },
             {
               "$type": "Document",
@@ -456,8 +445,7 @@
               "RelativeToolTip": "Homestay.Application\\Interfaces\\Services\\IPayment.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwA0AAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:51:56.769Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:51:56.769Z"
             },
             {
               "$type": "Document",
@@ -469,8 +457,7 @@
               "RelativeToolTip": "Homestay.Application\\Services\\Payment.cs",
               "ViewState": "AgIAABEAAAAAAAAAAAAkwCIAAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:59:52.157Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:59:52.157Z"
             },
             {
               "$type": "Document",
@@ -482,8 +469,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Booking\\BookingRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:53:42.405Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:53:42.405Z"
             },
             {
               "$type": "Document",
@@ -495,8 +481,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Payment\\PaymentResponse.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwA8AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:52:28.046Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:52:28.046Z"
             },
             {
               "$type": "Document",
@@ -508,8 +493,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Payment\\PaymentRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:52:13.112Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:52:13.112Z"
             },
             {
               "$type": "Document",
@@ -521,8 +505,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\ChatUserController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T03:25:50.933Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T03:25:50.933Z"
             },
             {
               "$type": "Document",
@@ -534,8 +517,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\PaymentManagerController.cs",
               "ViewState": "AgIAAAsAAAAAAAAAAAAgwCQAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:50:47.79Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T08:50:47.79Z"
             },
             {
               "$type": "Document",
@@ -547,8 +529,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\BookingManagerController.cs",
               "ViewState": "AgIAAA8AAAAAAAAAAAAlwCQAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T03:26:22.089Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T03:26:22.089Z"
             },
             {
               "$type": "Document",
@@ -560,8 +541,7 @@
               "RelativeToolTip": "Homestay.Application\\DTOS\\Booking\\BookingManagerRessponse.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:25:44.34Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:25:44.34Z"
             },
             {
               "$type": "Document",
@@ -573,8 +553,7 @@
               "RelativeToolTip": "Homestay.Application\\Services\\Booking.cs",
               "ViewState": "AgIAAA8AAAAAAAAAAIAxwFIAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:20:37.405Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:20:37.405Z"
             },
             {
               "$type": "Document",
@@ -586,8 +565,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\BookingController.cs",
               "ViewState": "AgIAAAsAAAAAAAAAAAAzwC0AAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:20:15.255Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:20:15.255Z"
             },
             {
               "$type": "Document",
@@ -599,8 +577,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\RoomsController.cs",
               "ViewState": "AgIAADAAAAAAAAAAAAAgwEAAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:20:07.005Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:20:07.005Z"
             },
             {
               "$type": "Document",
@@ -624,8 +601,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\AmenitiesManagerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:17:45.394Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:17:45.394Z"
             },
             {
               "$type": "Document",
@@ -637,12 +613,11 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\HomeStayManagerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:17:37.019Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:17:37.019Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "UserManagerController.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Controllers\\UserManagerController.cs",
               "RelativeDocumentMoniker": "Homestay.Api\\Controllers\\UserManagerController.cs",
@@ -650,8 +625,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\UserManagerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:17:27.961Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:17:27.961Z"
             },
             {
               "$type": "Document",
@@ -663,8 +637,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\PaymentsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:17:19.707Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:17:19.707Z"
             },
             {
               "$type": "Document",
@@ -676,8 +649,7 @@
               "RelativeToolTip": "Homestay.Api\\Controllers\\ManagerChatController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T02:17:18.172Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-08T02:17:18.172Z"
             },
             {
               "$type": "Document",
@@ -765,13 +737,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "AIPriceManagerController.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Controllers\\AIPriceManagerController.cs",
               "RelativeDocumentMoniker": "Homestay.Api\\Controllers\\AIPriceManagerController.cs",
-              "ToolTip": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Controllers\\AIPriceManagerController.cs",
-              "RelativeToolTip": "Homestay.Api\\Controllers\\AIPriceManagerController.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAYwDwAAAAAAAAAAAAAAA==",
+              "ToolTip": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Controllers\\AIPriceManagerController.cs*",
+              "RelativeToolTip": "Homestay.Api\\Controllers\\AIPriceManagerController.cs*",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwC0AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-07T07:41:09.81Z",
               "EditorCaption": ""
@@ -786,8 +758,7 @@
               "RelativeToolTip": "Homestay.Application\\Interfaces\\Repositories\\IBookingRepository.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAvwBIAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T13:39:08.783Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-06T13:39:08.783Z"
             },
             {
               "$type": "Document",
@@ -847,12 +818,11 @@
               "RelativeToolTip": "Homestay.Ifrastructure\\RepositoriesImplement\\PaymentRepository.cs",
               "ViewState": "AgIAABsAAAAAAAAAAAAYwCQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T09:04:06.778Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-05T09:04:06.778Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ReviewRepository.cs",
               "DocumentMoniker": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\RepositoriesImplement\\ReviewRepository.cs",
               "RelativeDocumentMoniker": "Homestay.Ifrastructure\\RepositoriesImplement\\ReviewRepository.cs",
@@ -860,8 +830,7 @@
               "RelativeToolTip": "Homestay.Ifrastructure\\RepositoriesImplement\\ReviewRepository.cs",
               "ViewState": "AgIAABUAAAAAAAAAAAAUwCoAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T09:04:05.543Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-05T09:04:05.543Z"
             },
             {
               "$type": "Document",
@@ -873,8 +842,7 @@
               "RelativeToolTip": "Homestay.Ifrastructure\\RepositoriesImplement\\BookingRepository.cs",
               "ViewState": "AgIAADYAAAAAAAAAAAAEwD0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T08:50:25.027Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-05T08:50:25.027Z"
             },
             {
               "$type": "Document",
@@ -994,8 +962,7 @@
               "RelativeToolTip": "Homestay.Application\\Interfaces\\Services\\IBooking.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAEwBEAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-04T02:51:21.468Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-04T02:51:21.468Z"
             },
             {
               "$type": "Document",
@@ -1019,8 +986,7 @@
               "RelativeToolTip": "Homestay.Application\\Services\\Rooms.cs",
               "ViewState": "AgIAABQAAAAAAAAAAAAAwFYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-03T14:47:30.498Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-03T14:47:30.498Z"
             },
             {
               "$type": "Document",
@@ -1032,8 +998,7 @@
               "RelativeToolTip": "Homestay.Application\\Services\\TestIpl.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-03T14:47:29.743Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-03T14:47:29.743Z"
             },
             {
               "$type": "Document",
