@@ -3,6 +3,7 @@ using Homestay.Application.DTOS.Users;
 using Homestay.Application.Interfaces.Repositories;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,9 +23,9 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task<int> CreateConversation(int idUser)
         {
             string query = @"insert into ql_hs_cuoc_tro_chuyen (ql_nguoi_dung_id,trang_thai,ngay_tao,ngay_cap_nhat)
-                            values(@idUser,'dang_hoat_dong',GETDATE(),GETDATE())
-                            select CAST(SCOPE_IDENTITY() as int)";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+                            values(@idUser,'dang_hoat_dong',NOW(),NOW());
+                            select LAST_INSERT_ID()";
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idUser", idUser);
             var idConversation = await cmd.ExecuteScalarAsync();
             return Convert.ToInt32(idConversation);
@@ -34,7 +35,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"insert into ql_hs_tin_nhan(ql_cuoc_tro_chuyen_id,ql_nguoi_dung_id,noi_dung,trang_thai_doc,thoi_gian)
                              values(@ql_cuoc_tro_chuyen_id,@ql_nguoi_dung_id,@noi_dung,@trang_thai_doc,@thoi_gian)";
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ql_cuoc_tro_chuyen_id", newMsg.ql_cuoc_tro_chuyen_id);
             cmd.Parameters.AddWithValue("@ql_nguoi_dung_id", newMsg.ql_nguoi_dung_id);
             cmd.Parameters.AddWithValue("@noi_dung", newMsg.noi_dung);
@@ -49,7 +50,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             where ql_cuoc_tro_chuyen_id = @idConversation";
                             //@"delete from ql_hs_cuoc_tro_chuyen
                             //where id = @idConversation";
-            var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idConversation", idConversation);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -61,13 +62,13 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             select ql_cuoc_tro_chuyen_id ,noi_dung,thoi_gian,ROW_NUMBER() OVER (PARTITION BY ql_cuoc_tro_chuyen_id order by thoi_gian desc )as rn
                             from ql_hs_tin_nhan
                             )
-                            select ctt.id,ctt.ql_nguoi_dung_id,nd.id,nd.ho_ten,ctt.trang_thai,ctt.ngay_tao,ctt.ngay_cap_nhat,tn.noi_dung as tn_new,tn.thoi_gian,nd.anh_dai_dien
+                            select ctt.id,ctt.ql_nguoi_dung_id,nd.ho_ten,ctt.trang_thai,ctt.ngay_tao,ctt.ngay_cap_nhat,tn.noi_dung as tn_new,tn.thoi_gian,nd.anh_dai_dien
                             from ql_hs_cuoc_tro_chuyen ctt
                             left join ql_hs_nguoi_dung nd on ctt.ql_nguoi_dung_id = nd.id
                             left join tinNhanMoiNhat tn on ctt.id = tn.ql_cuoc_tro_chuyen_id and rn =1
                             order by tn.thoi_gian desc";
             var listConversation = new List<ConversationResponse>();
-            using var cmd =  new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            using var cmd =  new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync()) 
             {
@@ -90,7 +91,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"select id 
                             from ql_hs_cuoc_tro_chuyen 
                             where ql_nguoi_dung_id = @idUser";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idUser", idUser);
             using var reader = await cmd.ExecuteReaderAsync();
             if (await reader.ReadAsync())
@@ -107,7 +108,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             where ql_cuoc_tro_chuyen_id = @idConversation
                             order by thoi_gian desc";
             List<MessageResponse> listMessage = new List<MessageResponse>();
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idConversation", idConversation);
             using var reader = await cmd.ExecuteReaderAsync();
             while(await reader.ReadAsync())

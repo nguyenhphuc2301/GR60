@@ -15,6 +15,8 @@ const AdminBookings = () => {
   const [bookings, setBookings] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('Tất cả trạng thái');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   // Modal State
   const [showStatusModal, setShowStatusModal] = useState(false);
@@ -106,6 +108,10 @@ const AdminBookings = () => {
     
     return matchesSearch && matchesStatus;
   });
+
+  const totalPages = Math.ceil(filteredBookings.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedBookings = filteredBookings.slice(startIndex, startIndex + itemsPerPage);
 
   // Stats Calculation
   const totalBookings = bookings.length;
@@ -222,14 +228,14 @@ const AdminBookings = () => {
                     type="text" 
                     placeholder="Tìm mã đơn, tên khách hoặc phòng..."
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                     className="w-full pl-11 pr-4 py-3 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500/20 text-sm font-medium"
                   />
                 </div>
                 <div className="flex items-center gap-3">
                   <select 
                     value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
+                    onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
                     className="px-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-emerald-500/20 text-sm font-bold text-gray-600 outline-none"
                   >
                     <option>Tất cả trạng thái</option>
@@ -255,6 +261,7 @@ const AdminBookings = () => {
                   <table className="w-full text-left">
                     <thead className="bg-gray-50/50">
                       <tr>
+                        <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Mã Đơn</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Khách hàng</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Phòng / Số khách</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Thời gian lưu trú</th>
@@ -265,12 +272,17 @@ const AdminBookings = () => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
-                      {filteredBookings.map((booking) => (
+                      {paginatedBookings.map((booking) => (
                         <tr key={booking.id_Booking} className={`transition-colors group ${
                           (booking.isDelete === "True" || booking.isDelete === true) 
                             ? 'bg-rose-50/30' 
                             : 'hover:bg-gray-50/30'
                         }`}>
+                          <td className="px-8 py-6">
+                            <span className="text-sm font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">
+                              #{booking.id_Booking}
+                            </span>
+                          </td>
                           <td className="px-8 py-6">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-full bg-[#2D3E35] flex items-center justify-center text-xs font-bold text-white shadow-inner uppercase">
@@ -351,20 +363,42 @@ const AdminBookings = () => {
               </div>
 
               {/* Pagination */}
-              <div className="p-8 bg-gray-50/30 border-t border-gray-50 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                  Hiển thị <span className="text-gray-900 font-black">{filteredBookings.length}</span> / <span className="text-gray-900 font-black">{totalBookings}</span> đặt phòng
-                </p>
-                <div className="flex items-center gap-2">
-                  <button className="p-2.5 bg-white border border-gray-100 rounded-xl text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all shadow-sm disabled:opacity-30">
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button className="w-10 h-10 flex items-center justify-center rounded-xl text-xs font-bold transition-all shadow-sm bg-[#2E5C44] text-white">1</button>
-                  <button className="p-2.5 bg-white border border-gray-100 rounded-xl text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all shadow-sm">
-                    <ChevronRight size={18} />
-                  </button>
+              {totalPages > 1 && (
+                <div className="p-8 bg-gray-50/30 border-t border-gray-50 flex flex-col md:flex-row items-center justify-between gap-4">
+                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                    Hiển thị <span className="text-gray-900 font-black">{Math.min(startIndex + 1, filteredBookings.length)}-{Math.min(startIndex + itemsPerPage, filteredBookings.length)}</span> / <span className="text-gray-900 font-black">{filteredBookings.length}</span> đặt phòng
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button 
+                      onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                      disabled={currentPage === 1}
+                      className="p-2.5 bg-white border border-gray-100 rounded-xl text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all shadow-sm disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    {[...Array(totalPages)].map((_, i) => (
+                      <button 
+                        key={i}
+                        onClick={() => setCurrentPage(i + 1)}
+                        className={`w-10 h-10 flex items-center justify-center rounded-xl text-xs font-bold transition-all shadow-sm ${
+                          currentPage === i + 1 
+                            ? 'bg-[#2E5C44] text-white' 
+                            : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100'
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                    <button 
+                      onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                      disabled={currentPage === totalPages}
+                      className="p-2.5 bg-white border border-gray-100 rounded-xl text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all shadow-sm disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

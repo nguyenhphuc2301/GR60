@@ -5,6 +5,7 @@ using Homestay.Domain.Entities;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using MySqlConnector;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -30,7 +31,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"insert into ql_hs_phong(ten_phong,ql_homestay_id,loai_phong,gia_goc,trang_thai,mo_ta,so_nguoi_lon,so_tre_em,so_giuong,isDelete,dia_chi)
                             values (@ten_phong,1,@loai_phong,@gia_goc,@trang_thai,@mo_ta,@so_nguoi_lon,@so_tre_em,@so_giuong,'false',@dia_chi)";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ten_phong", createRoomRequest.TenPhong);
             cmd.Parameters.AddWithValue("@loai_phong", createRoomRequest.LoaiPhong);
             cmd.Parameters.AddWithValue("@gia_goc", createRoomRequest.GiaGoc);
@@ -47,7 +48,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"insert into ql_hs_anh_phong (phong_id,url_anh,mo_ta)
                             values (@idRoom,@pathImg,'')";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             cmd.Parameters.AddWithValue("@pathImg", pathImg);
             await cmd.ExecuteNonQueryAsync();
@@ -56,7 +57,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"delete from ql_hs_anh_phong
                                     where id = @idImg";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idImg", idImg);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -71,7 +72,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             from ql_hs_phong p
                             left join anhphong ap on p.id = ap.phong_id and rn =1";
             var list = new List<RoomResponse>();
-            var cmd = new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            var cmd = new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             var reader = await cmd.ExecuteReaderAsync();
             while(await reader.ReadAsync())
             {
@@ -92,15 +93,15 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task<List<RoomResponse>> GetAllRoomsTypeAsync(string type)
         {
             string query =
-              "WITH GiaMoiNhat AS(SELECT ql_phong_id, gia_ap_dung, ngay_ap_dung, ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY ngay_ap_dung DESC) as rn FROM ql_hs_gia_ap_dung),"+
-              "DanhGiaTrungBinh AS(SELECT ql_phong_id, AVG(CAST(so_sao AS FLOAT)) AS so_sao_tb FROM ql_hs_danh_gia GROUP BY ql_phong_id)," +
+              "WITH GiaMoiNhat AS(SELECT ql_phong_id, gia_ap_dung, ngay_ap_dung, ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY thoi_gian_tao DESC) as rn FROM ql_hs_gia_ap_dung)," +
+              "DanhGiaTrungBinh AS(SELECT ql_phong_id, AVG(so_sao) AS so_sao_tb FROM ql_hs_danh_gia GROUP BY ql_phong_id)," +
               "anhPhong1 as (SELECT phong_id, url_anh, ROW_NUMBER() OVER(PARTITION BY phong_id ORDER BY id ASC) as rn FROM ql_hs_anh_phong)" +
-              "SELECT P.id, ROUND(dg.so_sao_tb, 1) AS so_sao, p.ten_phong, ap.url_anh,g.gia_ap_dung,p.mo_ta,p.so_nguoi_lon,p.so_tre_em,p.trang_thai,p.gia_goc FROM ql_hs_phong p " +
+              "SELECT p.id, ROUND(dg.so_sao_tb, 1) AS so_sao, p.ten_phong, ap.url_anh,g.gia_ap_dung,p.mo_ta,p.so_nguoi_lon,p.so_tre_em,p.trang_thai,p.gia_goc FROM ql_hs_phong p " +
               "LEFT JOIN GiaMoiNhat g ON p.id = g.ql_phong_id AND g.rn = 1 " +
               "LEFT JOIN DanhGiaTrungBinh dg ON p.id = dg.ql_phong_id " +
               "LEFT JOIN anhPhong1 ap ON p.id = ap.phong_id and ap.rn = 1"+
-             " WHERE p.loai_phong like @Type and isDelete != N'true'";
-                using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction) ;
+             " WHERE p.loai_phong like @Type and isDelete != 'true'";
+                using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction) ;
                 cmd.Parameters.AddWithValue("@Type", $"{type}%");
                 using var reader = await cmd.ExecuteReaderAsync();
                 var rooms = new List<RoomResponse>();
@@ -115,7 +116,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                         Gia = reader["gia_ap_dung"] == DBNull.Value ? Convert.ToDecimal(reader["gia_goc"]) : Convert.ToDecimal(reader["gia_ap_dung"]),
                         SoNguoiLon = reader["so_nguoi_lon"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_nguoi_lon"]),
                         SoTreEm = reader["so_tre_em"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_tre_em"]),
-                        SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_sao"]),
+                        SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["so_sao"]),
                         TrangThai = reader["trang_thai"] == DBNull.Value ? null : reader["trang_thai"].ToString(),
                     };
                     rooms.Add(room);
@@ -124,39 +125,39 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         }
         public async Task<List<RoomResponse>> GetRoomByFindAsync(FindRoomRequest findRoomRequest)
         {
-            string query = "WITH GiaMoiNhat AS(SELECT ql_phong_id, gia_ap_dung, ngay_ap_dung, ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY ngay_ap_dung DESC) as rn FROM ql_hs_gia_ap_dung)," +
-                            "DanhGiaTrungBinh AS(SELECT ql_phong_id, AVG(CAST(so_sao AS FLOAT)) AS so_sao_tb FROM ql_hs_danh_gia GROUP BY ql_phong_id)," +
+            string query = "WITH GiaMoiNhat AS(SELECT ql_phong_id, gia_ap_dung, ngay_ap_dung, ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY thoi_gian_tao DESC) as rn FROM ql_hs_gia_ap_dung)," +
+                            "DanhGiaTrungBinh AS(SELECT ql_phong_id, AVG(so_sao) AS so_sao_tb FROM ql_hs_danh_gia GROUP BY ql_phong_id)," +
                             "anhPhong1 as (SELECT phong_id, url_anh, ROW_NUMBER() OVER(PARTITION BY phong_id ORDER BY id ASC) as rn FROM ql_hs_anh_phong)" +
-                            "SELECT   P.id, ROUND(DG.so_sao_tb, 1) AS so_sao,P.ten_phong, ap.url_anh, GAD.gia_ap_dung,P.mo_ta,P.so_nguoi_lon,P.so_tre_em,P.dia_chi" +
+                            "SELECT   P.id, ROUND(DG.so_sao_tb, 1) AS so_sao,P.ten_phong, AP.url_anh, case when GAD.gia_ap_dung >0 then GAD.gia_ap_dung else P.gia_goc end as gia_ap_dung1 ,P.mo_ta,P.so_nguoi_lon,P.so_tre_em,P.dia_chi, P.gia_goc" +
                             " FROM ql_hs_phong P" +
-                            " left join DanhGiaTrungBinh DG on p.id = DG .ql_phong_id" +
-                            " left join GiaMoiNhat GAD on p.id = GAD .ql_phong_id and  GAD.rn = 1" +
-                            " left join anhPhong1 AP on p.id = AP.phong_id and  AP.rn = 1 "+
-                            "where so_nguoi_lon >=0";
+                            " left join DanhGiaTrungBinh DG on P.id = DG .ql_phong_id" +
+                            " left join GiaMoiNhat GAD on P.id = GAD .ql_phong_id and  GAD.rn = 1" +
+                            " left join anhPhong1 AP on P.id = AP.phong_id and  AP.rn = 1 "+
+                            "where 1 = 1";
             if (!string.IsNullOrEmpty(findRoomRequest.DiaChi))
             {
-                query += "and P.dia_chi COLLATE SQL_Latin1_General_CP1_CI_AI LIKE  @DiaChi ";
+                query += " and P.dia_chi COLLATE utf8mb4_unicode_ci LIKE  @DiaChi ";
             } if(findRoomRequest.MucGiaMin > 0)
             {
-                query += "and @GiaMin<= GAD.gia_ap_dung ";
+                query += " and @GiaMin<= (case when GAD.gia_ap_dung >0 then GAD.gia_ap_dung else P.gia_goc end) ";
             } if(findRoomRequest.MucGiaMax > 0)
             {
-                query += "and GAD.gia_ap_dung <= @GiaMax ";
+                query += " and (case when GAD.gia_ap_dung >0 then GAD.gia_ap_dung else P.gia_goc end) <= @GiaMax ";
             } if(findRoomRequest.SoSao > 0)
             {
-                query += "and DG.so_sao_tb >= @SoSao ";
+                query += " and DG.so_sao_tb >= @SoSao ";
             }  if(findRoomRequest.SoNguoiLon > 0)
             {
-                query += "and P.so_nguoi_lon >= @SoNguoiLon ";
+                query += " and P.so_nguoi_lon >= @SoNguoiLon ";
             }
             if (findRoomRequest.SoTreEm > 0)
             {
-                query += "and P.so_tre_em >= @SoTreEm ";
+                query += " and P.so_tre_em >= @SoTreEm ";
             }
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             if (!string.IsNullOrEmpty(findRoomRequest.DiaChi))
             {
-                cmd.Parameters.AddWithValue("@DiaChi", $"%/%{findRoomRequest.DiaChi}%");
+                cmd.Parameters.AddWithValue("@DiaChi", $"%{findRoomRequest.DiaChi}%");
             }
              if (findRoomRequest.MucGiaMin > 0)
             {
@@ -185,12 +186,12 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                 {
                     Id = reader["id"] == DBNull.Value ? 0 : Convert.ToInt32(reader["id"]),
                     TenPhong = reader["ten_phong"] == DBNull.Value ? null : reader["ten_phong"].ToString(),
-                    DSAnh = new List<string> { reader["url_anh"] == DBNull.Value ? null : reader["url_anh"].ToString() },
+                    DSAnh = new List<string> { reader["url_anh"] == DBNull.Value ? null : Path.Combine(_configuration["localhost"], reader["url_anh"].ToString()) },
                     Mota = reader["mo_ta"] == DBNull.Value ? null : reader["mo_ta"].ToString(),
-                    Gia = reader["gia_ap_dung"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["gia_ap_dung"]),
+                    Gia = reader["gia_ap_dung1"] == DBNull.Value ? Convert.ToDecimal(reader["gia_goc"]) : Convert.ToDecimal(reader["gia_ap_dung1"]),
                     SoNguoiLon = reader["so_nguoi_lon"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_nguoi_lon"]),
                     SoTreEm = reader["so_tre_em"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_tre_em"]),
-                    SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_sao"])
+                    SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["so_sao"])
                 };
                 rooms.Add(room);
             }
@@ -203,14 +204,14 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                     SELECT 
                                         ql_phong_id,
                                         gia_ap_dung,
-                                        ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY ngay_ap_dung DESC) AS rn
+                                        ROW_NUMBER() OVER (PARTITION BY ql_phong_id ORDER BY thoi_gian_tao DESC) AS rn
                                     FROM ql_hs_gia_ap_dung
                                 ),
                                 DanhGiaTrungBinh AS
                                 (
                                     SELECT 
                                         ql_phong_id,
-                                        AVG(CAST(so_sao AS FLOAT)) AS so_sao_tb
+                                        AVG(so_sao) AS so_sao_tb
                                     FROM ql_hs_danh_gia
                                     GROUP BY ql_phong_id
                                 ),
@@ -218,14 +219,14 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                 (
                                   SELECT 
                                       PTN.phong_id ,
-	                                  STRING_AGG(ten_tien_nghi, ', ') AS ds_tien_nghi
+	                                  GROUP_CONCAT(ten_tien_nghi SEPARATOR ', ') AS ds_tien_nghi
                                   FROM Phong_TienNghi PTN
                                   left join TienNghi tn on PTN.tien_nghi_id = tn.id
                                   GROUP BY PTN.phong_id
                                 ),
                                 AnhPhongGop as 
                                 (
-		                                SELECT phong_id,STRING_AGG(url_anh,';') as ds_anh
+		                                SELECT phong_id,GROUP_CONCAT(url_anh SEPARATOR ';') as ds_anh
 		                                FROM ql_hs_anh_phong
 		                                group by phong_id
                                 )
@@ -233,7 +234,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                     p.id,
                                     p.ten_phong,
                                     p.loai_phong,
-                                    ISNULL(g.gia_ap_dung, 0) AS gia_ap_dung,
+                                    IFNULL(g.gia_ap_dung, 0) AS gia_ap_dung,
                                     p.trang_thai,
                                     p.mo_ta,
                                     p.gia_goc,
@@ -241,11 +242,11 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                     p.so_nguoi_lon,
                                     p.so_tre_em,
                                     p.so_giuong,
-                                    ROUND(ISNULL(dg.so_sao_tb, 0), 1) AS so_sao,
+                                    ROUND(IFNULL(dg.so_sao_tb, 0), 1) AS so_sao,
 
-                                    ISNULL(tn.ds_tien_nghi, '') AS ds_tien_nghi,
+                                    IFNULL(tn.ds_tien_nghi, '') AS ds_tien_nghi,
 
-                                    ISNULL(ap.ds_anh, '') AS ds_anh
+                                    IFNULL(ap.ds_anh, '') AS ds_anh
                                 FROM ql_hs_phong p
                                 LEFT JOIN GiaMoiNhat g 
                                     ON p.id = g.ql_phong_id AND g.rn = 1
@@ -256,7 +257,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                 LEFT JOIN AnhPhongGop ap 
                                     ON p.id = ap.phong_id
                                 WHERE p.id = @id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@id", id); 
             List<string> dsAnh = new List<string>();
             List<string> dsTienNghi = new List<string>();
@@ -282,7 +283,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                         Gia_Goc = reader["gia_goc"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["gia_goc"]),
                         SoNguoiLon = reader["so_nguoi_lon"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_nguoi_lon"]),
                         SoTreEm = reader["so_tre_em"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_tre_em"]),
-                        SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_sao"]),
+                        SoSao = reader["so_sao"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["so_sao"]),
                         SoGiuong = reader["so_giuong"] == DBNull.Value ? 0 : Convert.ToInt32(reader["so_giuong"]),
                         DSAnh = dsAnh,
                         DSTienNghi = dsTienNghi,
@@ -297,7 +298,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                         from ql_hs_anh_phong
                         where phong_id = @idRoom";
             var listImg = new List<ImgRoomResponse>();  
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync())
@@ -327,9 +328,9 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                     p.so_giuong,
                                     p.isDelete
                                 FROM ql_hs_phong p
-                                WHERE p.id = @idUser";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
-            cmd.Parameters.AddWithValue("@idUser", idRoom);
+                                WHERE p.id = @idRoom";
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            cmd.Parameters.AddWithValue("@idRoom", idRoom);
             using var reader = await cmd.ExecuteReaderAsync();
             if (await reader.ReadAsync())
             {
@@ -357,7 +358,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                              select url_anh
                              from ql_hs_anh_phong
                              where id = @idImg";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idImg", idImg);
             using var reader = await cmd.ExecuteReaderAsync();
             if (await reader.ReadAsync())
@@ -380,7 +381,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                                  so_giuong = @so_giuong,
                                  dia_chi = @dia_chi
                              where id = @id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ten_phong", roomInfoRequest.TenPhong);
             cmd.Parameters.AddWithValue("@loai_phong", roomInfoRequest.LoaiPhong);
             cmd.Parameters.AddWithValue("@gia_goc", roomInfoRequest.GiaGoc);
@@ -401,7 +402,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                               update ql_hs_phong
                               set isDelete = 'True'
                               where id = @idRoom";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", id);
             await cmd.ExecuteNonQueryAsync();
         }

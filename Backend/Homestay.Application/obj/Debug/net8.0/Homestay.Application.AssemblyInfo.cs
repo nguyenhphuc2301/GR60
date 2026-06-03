@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Homestay.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1a13878928d4628aeb174c3777f6c61316f1dad")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d5ecb06ef8fc6494cb65c7d89f119bc36129783")]
 [assembly: System.Reflection.AssemblyProductAttribute("Homestay.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Homestay.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

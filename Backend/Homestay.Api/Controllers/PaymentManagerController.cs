@@ -1,6 +1,7 @@
 ﻿using Homestay.Application.DTOS.Payment;
 using Homestay.Application.Interfaces.Services;
 using Homestay.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,6 +9,7 @@ namespace Homestay.Api.Controllers
 {
     [Route("api/admin/[controller]")]
     [ApiController]
+    [Authorize(Roles = "admin")]
     public class PaymentManagerController : ControllerBase
     {
         private IPayment _payment;

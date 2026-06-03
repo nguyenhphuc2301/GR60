@@ -10,6 +10,45 @@ import ReviewsModal from '../Home/ReviewsModal';
 import Header from '../Layout/Header';
 
 const PRICE_PER_NIGHT = 3200000; // Giá mặc định nếu API trả về 0
+const renderStars = (rating) => {
+  const value = parseFloat(rating) || 0;
+  if (value === 0) {
+    return [...Array(5)].map((_, i) => <span key={`empty-${i}`} className="text-gray-300">★</span>);
+  }
+  
+  const fullStars = Math.floor(value);
+  const decimal = value - fullStars;
+  
+  let displayFullStars = fullStars;
+  let hasHalfStar = false;
+  
+  if (decimal >= 0.6) {
+    displayFullStars += 1;
+  } else if (decimal >= 0.5) {
+    hasHalfStar = true;
+  }
+  
+  const stars = [];
+  for (let i = 0; i < displayFullStars; i++) {
+    stars.push(<span key={`full-${i}`} className="text-yellow-500">★</span>);
+  }
+  
+  if (hasHalfStar) {
+    stars.push(
+      <span key="half" className="relative inline-block text-gray-300">
+        ★
+        <span className="absolute left-0 top-0 overflow-hidden w-[50%] text-yellow-500">★</span>
+      </span>
+    );
+  }
+  
+  const currentCount = displayFullStars + (hasHalfStar ? 1 : 0);
+  for (let i = currentCount; i < 5; i++) {
+    stars.push(<span key={`empty-${i}`} className="text-gray-300">★</span>);
+  }
+  
+  return <>{stars}</>;
+};
 
 const RoomDetail = () => {
   const [searchParams] = useSearchParams();
@@ -213,6 +252,11 @@ const RoomDetail = () => {
   const fmt = (n) => n.toLocaleString('vi-VN');
 
   const handleBookingClick = () => {
+    if (room?.trangThai === 'dang_bao_tri') {
+      showToast('Phòng đang trong thời gian bảo trì, không thể đặt phòng lúc này!', 'error');
+      return;
+    }
+
     if (!currentUser) {
       showToast('Vui lòng đăng nhập để thực hiện đặt phòng!', 'error');
       navigate('/login');
@@ -338,10 +382,8 @@ const RoomDetail = () => {
             {/* Thông tin phòng */}
             <div className="mb-10">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-1 text-yellow-500">
-                  {[...Array(room.soSao || 5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
+                <div className="flex items-center space-x-1">
+                  {renderStars(room.soSao || 5)}
                   <span className="text-gray-600 text-base ml-2 font-medium">{avgRating} ({reviewCount} Đánh giá)</span>
                 </div>
                 <div className="flex gap-2">
@@ -432,10 +474,8 @@ const RoomDetail = () => {
                  <div className="flex items-center space-x-2 mb-8">
                     <span className="text-5xl font-serif text-gray-900">{avgRating}</span>
                     <div>
-                        <div className="flex text-yellow-500 text-base">
-                            {[...Array(Math.round(parseFloat(avgRating) || 0))].map((_, i) => (
-                                <span key={i}>★</span>
-                            ))}
+                        <div className="flex space-x-1 text-base">
+                            {renderStars(avgRating)}
                         </div>
                         <span className="text-base text-gray-500">Dựa trên {reviewCount} đánh giá</span>
                     </div>
@@ -512,10 +552,8 @@ const RoomDetail = () => {
                                         </div>
                                     </div>
                                     <div className="flex flex-col items-end gap-1">
-                                        <div className="flex text-yellow-500 text-sm">
-                                            {[...Array(review.so_Sao || 5)].map((_, i) => (
-                                                <span key={i}>★</span>
-                                            ))}
+                                        <div className="flex space-x-1 text-sm">
+                                            {renderStars(review.so_Sao)}
                                         </div>
                                         {review.trang_Thai && (
                                             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
@@ -580,11 +618,12 @@ const RoomDetail = () => {
               <div className="flex justify-between items-end mb-6">
                 <div>
                   <span className="text-3xl font-serif text-gray-900">Thêm ngày để xem giá!</span>
+                  <p className="text-sm text-rose-500 font-medium mt-2">Giá có thể chênh lệch do ngày bạn đặt trùng với ngày lễ</p>
                 </div>
               </div>
-
+                    
               {/* Form chọn ngày/khách */}
-              <div className="bg-transparent border border-gray-300 rounded-xl mb-6">
+              <div className="bg-transparent rounded-xl mb-6">
                 <DateRangePicker
                   checkIn={checkIn}
                   checkOut={checkOut}
@@ -661,9 +700,14 @@ const RoomDetail = () => {
 
               <button 
                 onClick={handleBookingClick}
-                className="w-full bg-[#364132] text-white py-4 rounded-xl font-medium hover:bg-[#283125] transition-colors shadow-md"
+                disabled={room?.trangThai === 'dang_bao_tri'}
+                className={`w-full py-4 rounded-xl font-medium transition-colors shadow-md ${
+                  room?.trangThai === 'dang_bao_tri' 
+                    ? 'bg-gray-400 text-white cursor-not-allowed' 
+                    : 'bg-[#364132] text-white hover:bg-[#283125]'
+                }`}
               >
-                Đặt phòng ngay
+                {room?.trangThai === 'dang_bao_tri' ? 'Phòng Đang Bảo Trì' : 'Đặt phòng ngay'}
               </button>
 
               <p className="text-center text-[11px] text-gray-500 mt-4 italic leading-relaxed px-4">

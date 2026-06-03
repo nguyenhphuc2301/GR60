@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,14 +12,14 @@ namespace Homestay.Ifrastructure.Data
     //DBFactory dùng để kết nối và quản lý transaction, và connection
     public class DBFactory : IDisposable
     {
-        private readonly SqlConnection _sqlConnection;
-        private  SqlTransaction? _sqlTransaction;
-        public SqlConnection GetConnection => _sqlConnection; 
-        public SqlTransaction? GetTransaction => _sqlTransaction;
+        private readonly MySqlConnection _sqlConnection;
+        private  MySqlTransaction? _sqlTransaction;
+        public MySqlConnection GetConnection => _sqlConnection; 
+        public MySqlTransaction? GetTransaction => _sqlTransaction;
         public DBFactory(IConfiguration configuration)
         {
             string connectionString = configuration.GetConnectionString("DefaultConnection");
-            _sqlConnection = new SqlConnection(connectionString);
+            _sqlConnection = new MySqlConnection(connectionString);
             _sqlConnection.Open();
         }  
         public void BeginTransaction()

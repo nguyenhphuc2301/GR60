@@ -292,20 +292,128 @@
         "Name": "Email_Home",
         "Type": "System.String",
         "IsRequired": false
-      },
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.HomeStayManagerController",
+    "Method": "UpdateAVTHomeStay",
+    "RelativePath": "api/admin/HomeStayManager/IMG",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
       {
-        "Name": "Anh",
-        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "Name": "ContentType",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "QR_Code",
-        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "Name": "ContentDisposition",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "MoMo",
-        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "Name": "Headers",
+        "Type": "Microsoft.AspNetCore.Http.IHeaderDictionary",
+        "IsRequired": false
+      },
+      {
+        "Name": "Length",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "Name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "FileName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.HomeStayManagerController",
+    "Method": "UpdateImgMoMoHomeStay",
+    "RelativePath": "api/admin/HomeStayManager/momo",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ContentType",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ContentDisposition",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Headers",
+        "Type": "Microsoft.AspNetCore.Http.IHeaderDictionary",
+        "IsRequired": false
+      },
+      {
+        "Name": "Length",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "Name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "FileName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.HomeStayManagerController",
+    "Method": "UpdateImgQRHomeStay",
+    "RelativePath": "api/admin/HomeStayManager/qr",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ContentType",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ContentDisposition",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Headers",
+        "Type": "Microsoft.AspNetCore.Http.IHeaderDictionary",
+        "IsRequired": false
+      },
+      {
+        "Name": "Length",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "Name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "FileName",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -379,6 +487,69 @@
       {
         "Name": "request",
         "Type": "Homestay.Application.DTOS.Payment.PaymentUpdateStatusRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.ReviewManagerController",
+    "Method": "GetAllReview",
+    "RelativePath": "api/admin/ReviewManager",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.ReviewManagerController",
+    "Method": "DeleteReview",
+    "RelativePath": "api/admin/ReviewManager/{idreview}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idreview",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.ReviewManagerController",
+    "Method": "CreatePhanHoi",
+    "RelativePath": "api/admin/ReviewManager/phanhoi",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "createPhanHoi",
+        "Type": "Homestay.Application.DTOS.Review.CreatePhanHoiRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Homestay.Api.Controllers.ReviewManagerController",
+    "Method": "UpdatePhanHoi",
+    "RelativePath": "api/admin/ReviewManager/phanhoi/{idPhanHoi}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idPhanHoi",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "noiDung",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -855,6 +1026,16 @@
       {
         "Name": "Ngay_Tra_Phong",
         "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "Ten_Khach_Hang",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SDT_Nguoi_Dat",
+        "Type": "System.String",
         "IsRequired": false
       },
       {

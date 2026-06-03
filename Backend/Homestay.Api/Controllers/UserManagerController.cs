@@ -9,7 +9,8 @@ namespace Homestay.Api.Controllers
 {
     [Route("api/admin/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "admin")]
+
     public class UserManagerController : ControllerBase
     {
         private IUser _user;

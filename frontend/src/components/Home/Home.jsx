@@ -285,8 +285,8 @@ const Home = () => {
                     <svg className="w-16 h-16 text-gray-300 mx-auto mb-5" fill="none" stroke="currentColor" strokeWidth="1" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                    <p className="text-dark font-serif text-xl mb-2">Không tìm thấy phòng nào</p>
-                    <p className="text-gray-light text-sm">Hãy thử thay đổi tiêu chí tìm kiếm để có thêm kết quả.</p>
+                    <p className="text-dark font-serif text-xl mb-2">Hãy thử thay đổi tiêu chí tìm kiếm để có thêm kết quả.</p>
+                    <p className="text-gray-light text-sm"></p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-in">

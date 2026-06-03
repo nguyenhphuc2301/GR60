@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj": {}
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj": {}
   },
   "projects": {
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj": {
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
+        "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
         "projectName": "Homestay.Api",
-        "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
+        "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\obj\\",
+        "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,11 +32,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
-                "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
+              "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
+                "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
               },
-              "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
-                "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj"
+              "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
+                "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj"
               }
             }
           }
@@ -85,14 +85,14 @@
         }
       }
     },
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
+        "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
         "projectName": "Homestay.Application",
-        "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
+        "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\obj\\",
+        "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -113,8 +113,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
-                "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj"
+              "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
+                "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj"
               }
             }
           }
@@ -172,14 +172,14 @@
         }
       }
     },
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
+        "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
         "projectName": "Homestay.Domain",
-        "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
+        "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\obj\\",
+        "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -237,14 +237,14 @@
         }
       }
     },
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj",
+        "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj",
         "projectName": "Homestay.Ifrastructure",
-        "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj",
+        "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\obj\\",
+        "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -265,11 +265,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
-                "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
+              "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
+                "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
               },
-              "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
-                "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj"
+              "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
+                "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj"
               }
             }
           }
@@ -290,13 +290,13 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
-            "Microsoft.Data.SqlClient": {
-              "target": "Package",
-              "version": "[7.0.0, )"
-            },
             "Microsoft.Extensions.Configuration.Abstractions": {
               "target": "Package",
               "version": "[10.0.5, )"
+            },
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[2.5.0, )"
             }
           },
           "imports": [

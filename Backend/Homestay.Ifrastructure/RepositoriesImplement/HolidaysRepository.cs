@@ -2,6 +2,7 @@
 using Homestay.Application.Interfaces.Repositories;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlTypes;
@@ -24,7 +25,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @" INSERT INTO ql_hs_ngay_le(ten_ngay_le, ngay_bat_dau, ngay_ket_thuc, he_so) 
                           VALUES (@ten_ngay_le, @ngay_bat_dau, @ngay_ket_thuc, @he_so)";
-            using (var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction))
+            using (var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction))
             {
                 cmd.Parameters.AddWithValue("@ten_ngay_le", createHolidayRequest.NameHoliday);
                 cmd.Parameters.AddWithValue("@ngay_bat_dau", createHolidayRequest.HolidayStart);
@@ -38,18 +39,18 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"delete from ql_hs_ngay_le
                             where id = @id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@id", idHoliday);
             await cmd.ExecuteNonQueryAsync();
         }
 
         public async Task<List<HolidayResponse>> GetAllHoliday()
         {
-            string query = @"select *
+            string query = @"select id,ten_ngay_le,ngay_bat_dau,ngay_ket_thuc,he_so
                             from ql_hs_ngay_le
                             ";
             var listHoliday = new List<HolidayResponse>();
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync()) 
             {
@@ -70,7 +71,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"select id,ten_ngay_le,ngay_bat_dau,ngay_ket_thuc,he_so
 	                        from ql_hs_ngay_le
 	                        where ngay_bat_dau >= @startDate and ngay_ket_thuc <= @endDate";
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@startDate", startDate);
             cmd.Parameters.AddWithValue("@endDate", endDate);
             var holidays = new List<HolidayResponse>();
@@ -83,7 +84,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                     NameHoliday = reader["ten_ngay_le"] == DBNull.Value ? string.Empty : reader["ten_ngay_le"].ToString(),
                     HolidayStart = reader["ngay_bat_dau"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_bat_dau"]),
                     HolidayEnd = reader["ngay_ket_thuc"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_ket_thuc"]),
-                    He_so = reader["he_so"] == DBNull.Value ? 0 : (decimal)reader["he_so"]
+                    He_so = reader["he_so"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["he_so"])
                 };
                 holidays.Add(holiday);
             }
@@ -95,7 +96,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"update ql_hs_ngay_le
                             set ten_ngay_le = @ten, ngay_bat_dau = @daystart, ngay_ket_thuc= @dayend,he_so = @he_so
                             where id = @id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@id", idHoliday);
             cmd.Parameters.AddWithValue("@ten",HolidayRequest.NameHoliday);
             cmd.Parameters.AddWithValue("@daystart", HolidayRequest.HolidayStart);

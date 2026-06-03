@@ -14,5 +14,7 @@ namespace Homestay.Application.DTOS.Booking
         public int So_Tre_em { get; set; } = default!;
         public string Dia_chi { get; set; } = default!;
         public DateTime Ngay_Tao { get; set; } = default!;
+
+
     }
 }

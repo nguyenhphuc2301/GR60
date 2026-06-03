@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {}
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {}
   },
   "projects": {
-    "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
+    "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
+        "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
         "projectName": "Homestay.Domain",
-        "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
+        "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\Homestay.Domain.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Domain\\obj\\",
+        "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

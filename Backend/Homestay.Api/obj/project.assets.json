@@ -495,6 +495,23 @@
           }
         }
       },
+      "MySqlConnector/2.5.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        },
+        "compile": {
+          "lib/net8.0/MySqlConnector.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/MySqlConnector.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Realm/20.1.0": {
         "type": "package",
         "dependencies": {
@@ -2045,8 +2062,8 @@
         "dependencies": {
           "Homestay.Application": "1.0.0",
           "Homestay.Domain": "1.0.0",
-          "Microsoft.Data.SqlClient": "7.0.0",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.5"
+          "Microsoft.Extensions.Configuration.Abstractions": "10.0.5",
+          "MySqlConnector": "2.5.0"
         },
         "compile": {
           "bin/placeholder/Homestay.Ifrastructure.dll": {}
@@ -2876,6 +2893,37 @@
         "mongodb.bson.2.21.0.nupkg.sha512",
         "mongodb.bson.nuspec",
         "packageIcon.png"
+      ]
+    },
+    "MySqlConnector/2.5.0": {
+      "sha512": "hoAwfHHF8DlRRqwHOhN3u1KLi+XbX/4LPS7Anfa+SYC97vRyIfdEOEEfj1L50q01Ik8aDNvmDrNmu/VPFiAiaQ==",
+      "type": "package",
+      "path": "mysqlconnector/2.5.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net10.0/MySqlConnector.dll",
+        "lib/net10.0/MySqlConnector.xml",
+        "lib/net462/MySqlConnector.dll",
+        "lib/net462/MySqlConnector.xml",
+        "lib/net471/MySqlConnector.dll",
+        "lib/net471/MySqlConnector.xml",
+        "lib/net48/MySqlConnector.dll",
+        "lib/net48/MySqlConnector.xml",
+        "lib/net6.0/MySqlConnector.dll",
+        "lib/net6.0/MySqlConnector.xml",
+        "lib/net8.0/MySqlConnector.dll",
+        "lib/net8.0/MySqlConnector.xml",
+        "lib/net9.0/MySqlConnector.dll",
+        "lib/net9.0/MySqlConnector.xml",
+        "lib/netstandard2.0/MySqlConnector.dll",
+        "lib/netstandard2.0/MySqlConnector.xml",
+        "lib/netstandard2.1/MySqlConnector.dll",
+        "lib/netstandard2.1/MySqlConnector.xml",
+        "logo.png",
+        "mysqlconnector.2.5.0.nupkg.sha512",
+        "mysqlconnector.nuspec"
       ]
     },
     "Realm/20.1.0": {
@@ -6309,11 +6357,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
+      "projectUniqueName": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
       "projectName": "Homestay.Api",
-      "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
+      "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\Homestay.Api.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Api\\obj\\",
+      "outputPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -6334,11 +6382,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
-              "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
+            "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj": {
+              "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj"
             },
-            "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
-              "projectPath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj"
+            "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj": {
+              "projectPath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Ifrastructure\\Homestay.Ifrastructure.csproj"
             }
           }
         }

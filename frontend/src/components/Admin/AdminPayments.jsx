@@ -4,7 +4,7 @@ import AdminLayout from './AdminLayout';
 import { 
   TrendingUp, ArrowRight, MoreVertical, Download, Plus, 
   Search, Filter, CreditCard, DollarSign, PieChart,
-  Calendar, User, Home, Clock, CheckCircle2, XCircle, ChevronRight, Loader2,
+  Calendar, User, Home, Clock, CheckCircle2, XCircle, ChevronRight, ChevronLeft, Loader2,
   Edit2, Trash2, X, RotateCcw
 } from 'lucide-react';
 import { apiGetPayments, apiUpdatePaymentStatus, apiDeletePayment } from '../../services/adminPaymentService';
@@ -18,6 +18,8 @@ const AdminPayments = () => {
   const [filterStatus, setFilterStatus] = useState('all');
   const [showStatusModal, setShowStatusModal] = useState(false);
   const [statusLoading, setStatusLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
 
   const fetchData = async () => {
     try {
@@ -81,6 +83,10 @@ const AdminPayments = () => {
     })
     .sort((a, b) => new Date(b.thoi_Gian_Thanh_Toan) - new Date(a.thoi_Gian_Thanh_Toan));
 
+  const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedTransactions = filteredTransactions.slice(startIndex, startIndex + itemsPerPage);
+
   const formatPrice = (price) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   };
@@ -108,11 +114,11 @@ const AdminPayments = () => {
     }
   };
 
-  const handleDeletePayment = async (id) => {
+  const handleDeletePayment = async (idPayment, idBooking) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa dữ liệu thanh toán này?')) return;
 
     try {
-      await apiDeletePayment(id);
+      await apiDeletePayment(idPayment, idBooking);
       showToast('Xóa thanh toán thành công!', 'success');
       fetchData();
     } catch (err) {
@@ -145,14 +151,7 @@ const AdminPayments = () => {
                 <p className="text-gray-500 font-medium">Theo dõi doanh thu, dòng tiền và lịch sử giao dịch.</p>
               </div>
               <div className="flex items-center gap-3">
-                <button className="flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-sm">
-                  <Download size={18} />
-                  Xuất báo cáo
-                </button>
-                <button className="flex items-center gap-2 px-5 py-2.5 bg-[#2D3E35] text-white rounded-xl font-bold hover:bg-[#1A251F] transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
-                  <Plus size={18} />
-                  Tạo hóa đơn
-                </button>
+
               </div>
             </div>
 
@@ -251,7 +250,7 @@ const AdminPayments = () => {
                         type="text"
                         placeholder="Tìm theo tên khách..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                         className="w-full pl-12 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
                       />
                     </div>
@@ -260,7 +259,7 @@ const AdminPayments = () => {
                     <div className="relative flex-1 sm:flex-none">
                       <select 
                         value={filterStatus}
-                        onChange={(e) => setFilterStatus(e.target.value)}
+                        onChange={(e) => { setFilterStatus(e.target.value); setCurrentPage(1); }}
                         className="w-full pl-6 pr-12 py-3 bg-gray-50/50 border-none rounded-full text-base focus:outline-none focus:ring-2 focus:ring-gray-100 transition-all appearance-none cursor-pointer font-bold text-[#374151]"
                       >
                         <option value="all">Tất cả trạng thái</option>
@@ -288,7 +287,7 @@ const AdminPayments = () => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
-                      {filteredTransactions.map((payment) => (
+                      {paginatedTransactions.length > 0 ? paginatedTransactions.map((payment) => (
                         <tr 
                           key={payment.id_Payment} 
                           onClick={() => setSelectedPayment(payment)}
@@ -349,7 +348,7 @@ const AdminPayments = () => {
                                 <Edit2 size={14} />
                               </button>
                               <button 
-                                onClick={(e) => { e.stopPropagation(); handleDeletePayment(payment.id_Payment); }}
+                                onClick={(e) => { e.stopPropagation(); handleDeletePayment(payment.id_Payment, payment.id_Booking); }}
                                 className="p-2 bg-gray-50 text-gray-400 rounded-lg hover:text-rose-600 hover:bg-rose-50 transition-all"
                                 title="Xóa thanh toán"
                               >
@@ -358,10 +357,48 @@ const AdminPayments = () => {
                             </div>
                           </td>
                         </tr>
-                      ))}
+                      )) : (
+                        <tr>
+                          <td colSpan="8" className="py-20 text-center text-gray-500">Không tìm thấy giao dịch nào.</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
+
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                  <div className="px-6 py-4 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between">
+                    <p className="text-sm text-gray-500">
+                      Hiển thị <span className="font-bold text-gray-700">{Math.min(startIndex + 1, filteredTransactions.length)}-{Math.min(startIndex + itemsPerPage, filteredTransactions.length)}</span> của <span className="font-bold text-gray-700">{filteredTransactions.length}</span> giao dịch
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <button 
+                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                        disabled={currentPage === 1}
+                        className="p-2 rounded-lg border border-gray-200 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      {[...Array(totalPages)].map((_, i) => (
+                        <button 
+                          key={i}
+                          onClick={() => setCurrentPage(i + 1)}
+                          className={`w-10 h-10 rounded-lg text-sm font-bold transition-all ${currentPage === i + 1 ? 'bg-[#1A251F] text-white shadow-md' : 'hover:bg-white text-gray-600 border border-transparent hover:border-gray-200'}`}
+                        >
+                          {i + 1}
+                        </button>
+                      ))}
+                      <button 
+                        onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                        disabled={currentPage === totalPages}
+                        className="p-2 rounded-lg border border-gray-200 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Invoice Detail Sidebar Section */}

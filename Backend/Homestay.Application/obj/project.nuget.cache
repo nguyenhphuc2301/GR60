@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "YARBPGUborM=",
+  "dgSpecHash": "fkFcJNFLEvc=",
   "success": true,
-  "projectFilePath": "D:\\DoAnTotNghiep\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
+  "projectFilePath": "D:\\lt_ungdun\\GR60\\Backend\\Homestay.Application\\Homestay.Application.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\fody\\6.9.1\\fody.6.9.1.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.aspnetcore.http.abstractions\\2.3.9\\microsoft.aspnetcore.http.abstractions.2.3.9.nupkg.sha512",

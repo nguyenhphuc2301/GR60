@@ -1,6 +1,7 @@
 ﻿using Homestay.Application.Interfaces.Repositories;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task<bool> GetUsers()
         {
             string query = "select * from ql_hs_nguoi_dung";
-            using (var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction))
+            using (var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction))
             {
               using var reader = await cmd.ExecuteReaderAsync();
                 if(await reader.ReadAsync())

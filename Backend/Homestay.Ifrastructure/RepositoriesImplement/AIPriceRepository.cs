@@ -3,6 +3,7 @@ using Homestay.Application.DTOS.Review;
 using Homestay.Application.Interfaces.Repositories;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,8 +23,8 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"insert into ql_hs_du_doan_gia_ai(ql_phong_id,gia_de_xuat
                             ,ly_do_du_doan,model_name,trang_thai,thoi_gian_tao,ngay_bat_dau_du_doan,ngay_ket_thuc_du_doan)
-                            values(@ql_phong_id,@gia_de_xuat,@ly_do_du_doan,@model_name,'cho_duyet',GETDATE(),@ngay_bat_dau_du_doan,@ngay_ket_thuc_du_doan)";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+                            values(@ql_phong_id,@gia_de_xuat,@ly_do_du_doan,@model_name,'cho_duyet',NOW(),@ngay_bat_dau_du_doan,@ngay_ket_thuc_du_doan)";
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ql_phong_id", idRoom);
 
             cmd.Parameters.AddWithValue("@gia_de_xuat", priceAi.Gia_Du_Doan);
@@ -42,11 +43,11 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task CreateGiaAPDung(int idRoom, CreateGiaApDungRequest createGiaApDungRequest)
         {
             string query = @"insert into ql_hs_gia_ap_dung(ql_phong_id,ql_du_doan_gia_id,ngay_ap_dung,gia_ap_dung,ql_nguoi_duyet_id,trang_thai,thoi_gian_tao)
-                             values(@ql_phong_id,@ql_du_doan_gia_id,GETDATE(),@gia_ap_dung,@ql_nguoi_duyet_id,'ap_dung_tu_ai',@thoi_gian_tao)
+                             values(@ql_phong_id,@ql_du_doan_gia_id,NOW(),@gia_ap_dung,@ql_nguoi_duyet_id,'ap_dung_tu_ai',@thoi_gian_tao);
                              update ql_hs_du_doan_gia_ai 
                              set trang_thai = 'da_duyet'
                              where id = @ql_du_doan_gia_id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ql_phong_id", idRoom);
 
             cmd.Parameters.AddWithValue("@ql_du_doan_gia_id", createGiaApDungRequest.idDuDoanGia);
@@ -63,11 +64,11 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task DeleteGiaAPDungAndDuDoan(int idDuDoanGia)
         {
             string query = @"delete from ql_hs_gia_ap_dung
-                            where ql_du_doan_gia_id = @idDuDoanGia
+                            where ql_du_doan_gia_id = @idDuDoanGia;
                             delete from ql_hs_du_doan_gia_ai
                             where id = @idDuDoanGia
                             ";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idDuDoanGia", idDuDoanGia);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -75,7 +76,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task<DataAIprice> GetDataAIPrice(int idRoom)
         {
             string query = @"  with GiaApDung as(
-	                        SELECT ql_phong_id,STRING_AGG(gia_ap_dung,';') as ds_gia,STRING_AGG(ngay_ap_dung,';') as ds_ngay_ap_dung
+	                        SELECT ql_phong_id,GROUP_CONCAT(gia_ap_dung SEPARATOR ';') as ds_gia,GROUP_CONCAT(ngay_ap_dung SEPARATOR ';') as ds_ngay_ap_dung
 	                        FROM ql_hs_gia_ap_dung
 	                        group by ql_phong_id
 	                        )
@@ -87,7 +88,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             var listDatePrince = new List<DateTime>();
 
 
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             using var reader = await cmd.ExecuteReaderAsync();
             if(await reader.ReadAsync())
@@ -121,14 +122,14 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"with GiaApDungMoiNhat as
                             (
-                            select ql_phong_id,ngay_ap_dung, gia_ap_dung, ROW_NUMBER() over(PARTITION BY ql_phong_id order by ngay_ap_dung desc) as rn
+                            select ql_phong_id,ngay_ap_dung, gia_ap_dung, ROW_NUMBER() over(PARTITION BY ql_phong_id order by thoi_gian_tao desc) as rn
                             from ql_hs_gia_ap_dung 
                             )
                               select p.id,p.ten_phong,p.gia_goc,p.trang_thai,gad.gia_ap_dung,gad.ngay_ap_dung
                               from ql_hs_phong p
-                              left join GiaApDungMoiNhat gad on p.id = gad.ql_phong_id and rn = 1
+                              left join GiaApDungMoiNhat gad on p.id = gad.ql_phong_id and gad.rn = 1
                               where p.isDelete = 'false'";
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             var listRoomPrice = new List<DSGiaApDungResponse>();
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync())
@@ -165,7 +166,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                           ,ngay_ket_thuc_du_doan
                       FROM ql_hs_du_doan_gia_ai
                     ";
-            using var cmd = new SqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,_dBFactory.GetConnection,_dBFactory.GetTransaction);
             var listRoomPrice = new List<DSGiaDuDoanResponse>();
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync()) 

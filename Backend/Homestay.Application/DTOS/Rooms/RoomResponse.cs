@@ -21,7 +21,7 @@ namespace Homestay.Application.DTOS.Rooms
         public int SoNguoiLon { get; set; } = default!;
         public int SoTreEm { get; set; } = default!;
         public int SoGiuong { get; set; } = default!;
-        public int SoSao { get; set; } = default!;
+        public decimal SoSao { get; set; } = default!;
         public string IsDelete { get; set; } = default!;
 
 

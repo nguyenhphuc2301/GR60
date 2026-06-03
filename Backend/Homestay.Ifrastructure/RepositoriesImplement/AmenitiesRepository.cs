@@ -3,6 +3,7 @@ using Homestay.Application.Interfaces.Repositories;
 using Homestay.Application.Interfaces.Services;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +24,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"   insert into TienNghi(ten_tien_nghi,mo_ta,trang_thai)
                                  values(@ten_tien_nghi,@mo_ta,@trang_thai)";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ten_tien_nghi", amenitiesRequest.Ten_Tien_Nghi);
             cmd.Parameters.AddWithValue("@mo_ta", amenitiesRequest.Mo_Ta);
             cmd.Parameters.AddWithValue("@trang_thai", amenitiesRequest.Trang_Thai);
@@ -34,7 +35,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"insert into Phong_TienNghi(phong_id,tien_nghi_id,so_luong)
                             values (@idRoom,@idTienNghi,@soluong)";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             cmd.Parameters.AddWithValue("@idTienNghi", amenitiesByRoomRequest.IdTienNghi);
             cmd.Parameters.AddWithValue("@soluong", amenitiesByRoomRequest.Soluong);
@@ -44,7 +45,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             string query = @"delete from Phong_TienNghi
                 where phong_id =@idRoom and tien_nghi_id = @idTienNghi";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             cmd.Parameters.AddWithValue("@idTienNghi", idTienNghi);
             await cmd.ExecuteNonQueryAsync();
@@ -53,11 +54,11 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task DeleteRoomAmenities(int id)
         {
             string query = @" delete from  Phong_TienNghi
-                                 where tien_nghi_id = @idTienNghi
+                                 where tien_nghi_id = @idTienNghi;
 
                                  delete from  TienNghi
                                  where id = @idTienNghi";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idTienNghi", id);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -69,7 +70,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             left join TienNghi tn on PTN.tien_nghi_id = tn.id
                             where PTN.phong_id = @idRoom";
             var listAmenities = new List<AmenitiesByRoomResponse>();
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idRoom", idRoom);
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync()) 
@@ -90,7 +91,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"select *
                             from TienNghi";
             var listAmenities = new List<AmenitiesResponse>();
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync())
             {
@@ -112,7 +113,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"   update TienNghi
                                 set ten_tien_nghi = @ten_tien_nghi, mo_ta = @mo_ta, trang_thai = @trang_thai
                                 where id = @id";
-            using var cmd = new SqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, _dBFactory.GetConnection, _dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@ten_tien_nghi", amenitiesRequest.Ten_Tien_Nghi);
             cmd.Parameters.AddWithValue("@mo_ta", amenitiesRequest.Mo_Ta);
             cmd.Parameters.AddWithValue("@trang_thai", amenitiesRequest.Trang_Thai);

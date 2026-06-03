@@ -4,6 +4,7 @@ using Homestay.Application.Services;
 using Homestay.Domain.Entities;
 using Homestay.Ifrastructure.Data;
 using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,19 +21,21 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             this.dBFactory = dBFactory;
         }
 
-        public async Task AddUserAsync(RegisterRequest usersRegis)
+        public async Task<int> AddUserAsync(RegisterRequest usersRegis)
         {
            string query = "INSERT INTO ql_hs_nguoi_dung (ho_ten, email, mat_khau, dia_chi, so_dien_thoai, anh_dai_dien, vai_tro, ngay_tao,trang_thai) " +
-                "VALUES (@Name, @Email, @Matkhau, @Diachi, @SDT, @Anhdaidien, 'user', GETDATE(),'active')";
-            using(var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
+                "VALUES (@Name, @Email, @Matkhau, @Diachi, @SDT, @Anhdaidien, 'user', NOW(),'active');" +
+                "select LAST_INSERT_ID()";
+            using(var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
             {
                 cmd.Parameters.AddWithValue("@Name", usersRegis.Name);
                 cmd.Parameters.AddWithValue("@Email", usersRegis.Email);
                 cmd.Parameters.AddWithValue("@Matkhau", usersRegis.Matkhau);
                 cmd.Parameters.AddWithValue("@Diachi", "");
-                cmd.Parameters.AddWithValue("@SDT", "");
+                cmd.Parameters.AddWithValue("@SDT", usersRegis.SDT);
                 cmd.Parameters.AddWithValue("@Anhdaidien", "");
-                await cmd.ExecuteNonQueryAsync();
+                var result = await cmd.ExecuteScalarAsync();
+                return result == null ? 0 : Convert.ToInt32(result);
             }
         }
 
@@ -42,7 +45,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             from ql_hs_nguoi_dung
                             where email = @email and so_dien_thoai = @sdt";
             
-            using var cmd = new SqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@email",forgotPassRequest.Email);
             cmd.Parameters.AddWithValue("@sdt", forgotPassRequest.Sdt);
 
@@ -59,7 +62,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"select *
                         from ql_hs_nguoi_dung
                         where id = @idUser and mat_khau = @old_Pass";
-            using var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@idUser", id_User);
             cmd.Parameters.AddWithValue("@old_Pass", old_Pass);
             using var reader = await cmd.ExecuteReaderAsync();
@@ -75,7 +78,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                     Matkhau = "",
                     Diachi = reader["dia_chi"] == DBNull.Value ? null : Convert.ToString(reader["dia_chi"]),
                     Anhdaidien = reader["anh_dai_dien"] == DBNull.Value ? null : Convert.ToString(reader["anh_dai_dien"]),
-                    Ngaytao = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
+                    Ngaytao = reader["ngay_tao"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
                     NgaySinh = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_sinh"]),
                 };
             }
@@ -86,7 +89,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         {
             
             string query = "SELECT * FROM ql_hs_nguoi_dung WHERE email = @Email AND mat_khau = @Matkhau and trang_thai = 'active'";
-            using (var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
+            using (var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
                 cmd.Parameters.AddWithValue("@Matkhau", matKhau);
@@ -103,7 +106,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                         Matkhau = "",
                         Diachi = reader["dia_chi"] == DBNull.Value ? null : Convert.ToString(reader["dia_chi"]),
                         Anhdaidien = reader["anh_dai_dien"] == DBNull.Value ? null : Convert.ToString(reader["anh_dai_dien"]),
-                        Ngaytao = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
+                        Ngaytao = reader["ngay_tao"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
                         NgaySinh = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_sinh"]),
                     };
 
@@ -116,7 +119,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task<bool> CheckUserRegisterExistsAsync(string email)
         {
             string query = "select * from ql_hs_nguoi_dung where email = @Email";
-            using(var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
+            using(var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
                 using (var reader = await cmd.ExecuteReaderAsync())
@@ -133,8 +136,8 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task CreateUser(CreateUserManagerRequest createUserManagerRequest)
         {
             string query = "INSERT INTO ql_hs_nguoi_dung (ho_ten, email, mat_khau, dia_chi, so_dien_thoai, anh_dai_dien, vai_tro, ngay_tao,trang_thai) " +
-       "VALUES (@Name, @Email, @Matkhau, @Diachi, @SDT, @Anhdaidien, @role , GETDATE(),'active')";
-            using (var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
+       "VALUES (@Name, @Email, @Matkhau, @Diachi, @SDT, @Anhdaidien, @role , NOW(),'active')";
+            using (var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction))
             {
                 cmd.Parameters.AddWithValue("@Name", createUserManagerRequest.Name);
                 cmd.Parameters.AddWithValue("@Email", createUserManagerRequest.Email);
@@ -152,7 +155,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"select * 
                             from ql_hs_nguoi_dung";
             var listuser = new List<UsersEntities>();
-            using var cmd =  new SqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd =  new MySqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
             using var reader = await cmd.ExecuteReaderAsync ();
             while (await reader.ReadAsync())
             {
@@ -166,7 +169,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                     Matkhau = reader["mat_khau"] == DBNull.Value ? null : Convert.ToString(reader["mat_khau"]),
                     Diachi = reader["dia_chi"] == DBNull.Value ? null : Convert.ToString(reader["dia_chi"]),
                     Anhdaidien = reader["anh_dai_dien"] == DBNull.Value ? null : Convert.ToString(reader["anh_dai_dien"]),
-                    Ngaytao = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
+                    Ngaytao = reader["ngay_tao"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_tao"]),
                     NgaySinh = reader["ngay_sinh"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["ngay_sinh"]),
                     IsDelete = reader["trang_thai"] == DBNull.Value ? null : Convert.ToString(reader["trang_thai"]),
                 };
@@ -178,13 +181,13 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
         public async Task UpdateEmailUser(int idUser, string email)
         {
             string query = @"UPDATE ql_hs_nguoi_dung
-                                    SET email = @email 
+                                    SET email = @email
                                     where id = @idUser
                                     ";
 
-            using var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
-            cmd.Parameters.AddWithValue("@email ", email);
-            cmd.Parameters.AddWithValue("@iduser", idUser);
+            using var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
+            cmd.Parameters.AddWithValue("@email", email);
+            cmd.Parameters.AddWithValue("@idUser", idUser);
             await cmd.ExecuteNonQueryAsync();
         }
 
@@ -193,7 +196,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"UPDATE ql_hs_nguoi_dung
                             SET trang_thai = 'delete'
                             where id = @iduser";
-            using var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@iduser", idUser);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -204,7 +207,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"UPDATE ql_hs_nguoi_dung
                             SET mat_khau = @newPass
                             where id = @userId";
-            using var cmd = new SqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,dBFactory.GetConnection, dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@newPass", newPass);
             cmd.Parameters.AddWithValue("@userId", userId);
             await cmd.ExecuteNonQueryAsync();
@@ -216,7 +219,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
             string query = @"UPDATE ql_hs_nguoi_dung
                             SET ho_ten = @hoTen,so_dien_thoai = @sdt, dia_chi = @diachi ,ngay_sinh = @ngaysinh 
                             where id = @iduser";
-            using var cmd = new SqlCommand(query,dBFactory.GetConnection,dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query,dBFactory.GetConnection,dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@hoTen", usersEntities.Name);
             cmd.Parameters.AddWithValue("@sdt", usersEntities.SDT);
             cmd.Parameters.AddWithValue("@diachi", usersEntities.Diachi);
@@ -231,7 +234,7 @@ namespace Homestay.Ifrastructure.RepositoriesImplement
                             SET anh_dai_dien = @fileAnh
                             where id = @iduser
                             ";
-            using var cmd = new SqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
+            using var cmd = new MySqlCommand(query, dBFactory.GetConnection, dBFactory.GetTransaction);
             cmd.Parameters.AddWithValue("@iduser", idUser);
             cmd.Parameters.AddWithValue("@fileAnh", fileName);
             await cmd.ExecuteNonQueryAsync();

@@ -413,7 +413,7 @@ const AdminAIPricing = () => {
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Phòng / Model</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Giá đề xuất</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Thời gian tạo</th>
-                        <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Khoảng áp dụng</th>
+                        <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Khoảng dự đoán</th>
                         <th className="px-8 py-5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Trạng thái</th>
                         <th className="px-8 py-5 text-right text-[10px] font-bold text-gray-400 uppercase tracking-widest">Hành động</th>
                       </tr>
@@ -559,9 +559,6 @@ const AdminAIPricing = () => {
                     className="px-8 py-3 bg-gray-100 text-gray-600 rounded-2xl font-bold hover:bg-gray-200 transition-all active:scale-95"
                   >
                     Đóng
-                  </button>
-                  <button className="px-8 py-3 bg-[#2E5C44] text-white rounded-2xl font-bold hover:bg-[#244835] transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
-                    Áp dụng mức giá này
                   </button>
                 </div>
               </div>

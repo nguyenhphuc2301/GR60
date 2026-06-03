@@ -1,4 +1,5 @@
 ﻿using Homestay.Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,6 +7,8 @@ namespace Homestay.Api.Controllers
 {
     [Route("api/admin/[controller]")]
     [ApiController]
+    [Authorize(Roles = "admin")]
+
     public class BookingManagerController : ControllerBase
     {
         private IBooking _booking;
