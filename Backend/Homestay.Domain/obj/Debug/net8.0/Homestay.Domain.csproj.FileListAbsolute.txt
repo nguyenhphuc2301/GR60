@@ -10,3 +10,15 @@ D:\DoAnTotNghiep\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.d
 D:\DoAnTotNghiep\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\refint\Homestay.Domain.dll
 D:\DoAnTotNghiep\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.pdb
 D:\DoAnTotNghiep\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\ref\Homestay.Domain.dll
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\bin\Debug\net8.0\Homestay.Domain.deps.json
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\bin\Debug\net8.0\Homestay.Domain.dll
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\bin\Debug\net8.0\Homestay.Domain.pdb
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.AssemblyInfoInputs.cache
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.AssemblyInfo.cs
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.csproj.CoreCompileInputs.cache
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.sourcelink.json
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.dll
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\refint\Homestay.Domain.dll
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\Homestay.Domain.pdb
+D:\lt_ungdun\GR60\Backend\Homestay.Domain\obj\Debug\net8.0\ref\Homestay.Domain.dll

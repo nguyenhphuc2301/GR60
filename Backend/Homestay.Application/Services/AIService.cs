@@ -42,59 +42,6 @@ namespace Homestay.Application.Services
             //var day = dataAIprice.PriceList.Select(x => x.ToString());
             var CheckGia = dataAIprice.PriceList != null ? string.Join(", ", dataAIprice.PriceList.Select(x => x.ToString()).Zip(dataAIprice.PriceList.Select(x => x.ToString()), (ngay, gia) => $"{ngay} có giá là: {gia}")) : null;
             string userPrompt =
-                //@$"
-                //                Bạn là AI dự đoán giá phòng homestay.
-                //                Nhiệm vụ:
-                //                Dựa vào dữ liệu được gửi, hãy dự đoán giá trong trong khoảng từ ngày bắt đầu dự đoán đến ngày kết thúc dự đoán:
-                //                 + ngày bắt đầu dự đoán: {ngayDuDoanRequest.Ngay_Bat_Dau_Du_doan.ToString("dd/MM/yyyy")}
-                //                 + ngày kết thúc dự đoán: {ngayDuDoanRequest.Ngay_Ket_Thuc_Du_doan.ToString("dd/MM/yyyy")}
-
-                //                * Yêu cầu bắt buộc:
-                //                - Chỉ trả về duy nhất một JSON hợp lệ
-                //                - Không thêm bất kỳ text nào ngoài JSON
-                //                - Không giải thích ngoài JSON
-                //                - Không cần lời giải thích chỉ cần file Json với định dạng bênh dưới
-                //                Format:
-                //                {{
-                //                  ""Gia_Du_Doan"": number,
-                //                  ""Ly_Do"": string
-                //                }}
-
-                //                Quy tắc:
-                //                - Giá dự đoán là số nguyên (VND)
-                //                - Dao động trong khoảng ±5% đến ±15% so với giá hiện tại
-                //                - Viết tự nhiên như con người (không máy móc)
-                //                - Nêu rõ NGUYÊN NHÂN cụ thể (ví dụ: cuối tuần, thời tiết, lượng khách, xu hướng đặt phòng)
-                //                - Có ít nhất 3 yếu tố ảnh hưởng
-                //                - Không viết chung chung kiểu: ""do nhu cầu tăng""
-                //                - Không dài quá 5 câu và không ngắn quá 2 câu
-                //                - Tăng thêm số lượng lý do dự đoán 
-                //                - Nếu tỷ lệ lấp đầy có chữ số thập phân thì chỉ lấy 3 chữ số thập phân thôi
-
-                //                Dữ liệu,nếu dữ liệu nào không có thì hãy bỏ qua:
-                //                 + Giá phòng dự đoán đã được duyệt của các lần trước dự đoán trước: {CheckGia}
-                //                 + Loại phòng: {dataAIprice.Loai_Phong}
-                //                 + Tỉ lệ lấp đầy trong 7 ngày:{dataAIprice.OccupancyRateLast7Days} %
-                //                 + Sức chứa Số người lớn: {dataAIprice.So_Nguoi_Lon}
-                //                 + Sức chứa Số trẻ em: {dataAIprice.So_Tre_Em}
-                //                 + Giá Gốc của phòng:{dataAIprice.Gia_Goc}
-                //                 + Hãy xem xét kỹ các yếu tố ảnh hưởng đến giá phòng trong khoảng thời gian dự đoán từ {ngayDuDoanRequest.Ngay_Bat_Dau_Du_doan.ToString("dd/MM/yyyy")} đến {ngayDuDoanRequest.Ngay_Ket_Thuc_Du_doan.ToString("dd/MM/yyyy")} như: 
-                //                     Cuối tuần (thứ 6, thứ 7, chủ nhật);
-                //                     Thời tiết (nắng, mưa, bão);
-                //                     Ngày lễ (tết, noel, quốc khánh, giải phóng miền nam, quốc tế lao động) ở trong năm đó chỉ xét những ngày chưa đến, chênh lệch (1 -> 3 ngày) 
-                //                 + Danh sách các lễ: 
-                //                     Ngày Giải phóng miền Nam (ngày 30 tháng 4);
-                //                     Ngày Quốc tế Lao động (ngày 1 tháng 5);
-                //                     Quốc khánh Việt Nam (ngày 2 tháng 9);
-                //                     Tết Dương lịch (ngày 1 tháng 1);
-                //                     Tết Nguyên đán (từ ngày 15 tháng 1 đến ngày 30 tháng 2); 
-                //                     Noel(từ ngày 23 tháng 12 đến ngày 25 tháng 12)
-                //                 + Địa điểm: Đà nẵng
-                //               * Chú ý:
-                //                - Ngày lễ chỉ được xem xét nếu nó nằm trong khoảng thời gian dự đoán
-                //                - trong response không có ```json\n
-                //                Output MUST be valid JSON only. If not, fix it before returning.
-                //                ";
                 @$"
                     Bạn là một Chuyên gia định giá phòng (Revenue Manager) và hệ thống AI dự đoán giá homestay thông minh tại Đà Nẵng.
                     Nhiệm vụ của bạn là phân tích dữ liệu đầu vào và đưa ra mức giá tối ưu nhất, kèm theo lời giải thích sắc bén, tự nhiên như một con người đang tư vấn chiến lược.
